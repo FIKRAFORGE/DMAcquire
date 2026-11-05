@@ -1,0 +1,21 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# PyInstaller build artifacts
+build/
+*.manifest
+*.spec.bak
+
+# Windows thumbnail and directory cache
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Environment and IDE settings
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
