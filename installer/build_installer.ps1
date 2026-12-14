@@ -42,6 +42,20 @@ if (-not $IsccPath) {
 }
 
 Write-Host "[*] Inno Setup compiler: $IsccPath" -ForegroundColor Green
+
+# 2b. Safety guard: ensure dist\DMAcquire.exe is the real application binary and NOT a nested Inno Setup installer
+$AppExePath = Join-Path $RootDir "dist\DMAcquire.exe"
+if (-not (Test-Path $AppExePath)) {
+    Write-Error "Application binary not found at $AppExePath. Build DMAcquire.exe with PyInstaller first."
+    exit 1
+}
+$RawBytes = [System.IO.File]::ReadAllBytes($AppExePath)
+$AsciiView = [System.Text.Encoding]::ASCII.GetString($RawBytes)
+if ($AsciiView.Contains("Inno Setup Setup Data")) {
+    Write-Error "ABORTED: $AppExePath is an Inno Setup installer, not the compiled DMAcquire application binary!"
+    exit 1
+}
+
 Write-Host "[*] Compiling installer..." -ForegroundColor Yellow
 
 $IssFile = Join-Path $ScriptDir "DMAcquire.iss"

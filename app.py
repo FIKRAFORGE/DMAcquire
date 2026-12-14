@@ -39,7 +39,11 @@ DEFAULT_PORT = "COM3"
 DEFAULT_BAUD = 115200
 DELIMITER = "\t"
 SERIAL_TIMEOUT = 0.5
-APP_DIRECTORY = Path(__file__).resolve().parent
+APP_DIRECTORY = (
+    Path(sys.executable).resolve().parent
+    if getattr(sys, "frozen", False)
+    else Path(__file__).resolve().parent
+)
 
 
 def get_default_export_directory():

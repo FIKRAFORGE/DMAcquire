@@ -7,7 +7,7 @@
 ; =====================================================================
 
 #define MyAppName "DMAcquire"
-#define MyAppVersion "1.0.1"
+#define MyAppVersion "1.0.2"
 #define MyAppPublisher "FIKRAFORGE"
 #define MyAppURL "https://fikraforge.com/portfolio/dmacquire"
 #define MyAppSupportURL "https://fikraforge.com/contact"
